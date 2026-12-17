@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <testsuites>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" name="com.devsu.hackerearth.backend.account.sampleTest" time="3.73" tests="2" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" name="com.devsu.hackerearth.backend.account.sampleTest" time="3.751" tests="2" errors="0" skipped="0" failures="0">
   
   <properties>
     
@@ -32,7 +32,7 @@
     
     <property name="sun.boot.library.path" value="/usr/lib/jvm/java-11-openjdk-amd64/lib"/>
     
-    <property name="sun.java.command" value="/home/project/Microservices/BankApplication/account/target/surefire/surefirebooter13518942285402461062.jar /home/project/Microservices/BankApplication/account/target/surefire 2026-12-15T07-54-07_365-jvmRun1 surefire17518980533769758341tmp surefire_017969942950279995083tmp"/>
+    <property name="sun.java.command" value="/home/project/Microservices/BankApplication/account/target/surefire/surefirebooter15591749763866186615.jar /home/project/Microservices/BankApplication/account/target/surefire 2026-12-17T02-27-55_811-jvmRun1 surefire18167969101157169820tmp surefire_012614984531880359724tmp"/>
     
     <property name="jdk.debug" value="release"/>
     
@@ -67,7 +67,7 @@
     
     <property name="java.awt.graphicsenv" value="sun.awt.X11GraphicsEnvironment"/>
     
-    <property name="surefire.real.class.path" value="/home/project/Microservices/BankApplication/account/target/surefire/surefirebooter13518942285402461062.jar"/>
+    <property name="surefire.real.class.path" value="/home/project/Microservices/BankApplication/account/target/surefire/surefirebooter15591749763866186615.jar"/>
     
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     
@@ -119,12 +119,12 @@
     
   </properties>
   
-  <testcase name="createAccountEntityTest" classname="com.devsu.hackerearth.backend.account.sampleTest" time="0.027"/>
+  <testcase name="createAccountEntityTest" classname="com.devsu.hackerearth.backend.account.sampleTest" time="0.02"/>
   
-  <testcase name="createAccountTest" classname="com.devsu.hackerearth.backend.account.sampleTest" time="0.018"/>
+  <testcase name="createAccountTest" classname="com.devsu.hackerearth.backend.account.sampleTest" time="0.014"/>
   
 </testsuite>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" name="com.devsu.hackerearth.backend.client.sampleTest" time="4.079" tests="3" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" name="com.devsu.hackerearth.backend.client.sampleTest" time="3.641" tests="3" errors="0" skipped="0" failures="0">
   
   <properties>
     
@@ -156,7 +156,7 @@
     
     <property name="sun.boot.library.path" value="/usr/lib/jvm/java-11-openjdk-amd64/lib"/>
     
-    <property name="sun.java.command" value="/home/project/Microservices/BankApplication/client/target/surefire/surefirebooter1194863057819945932.jar /home/project/Microservices/BankApplication/client/target/surefire 2026-12-15T07-54-14_510-jvmRun1 surefire12201792834910027234tmp surefire_06857480507966932823tmp"/>
+    <property name="sun.java.command" value="/home/project/Microservices/BankApplication/client/target/surefire/surefirebooter15399694214990568939.jar /home/project/Microservices/BankApplication/client/target/surefire 2026-12-17T02-28-03_742-jvmRun1 surefire12225664746065762949tmp surefire_04511939709567345010tmp"/>
     
     <property name="jdk.debug" value="release"/>
     
@@ -191,7 +191,7 @@
     
     <property name="java.awt.graphicsenv" value="sun.awt.X11GraphicsEnvironment"/>
     
-    <property name="surefire.real.class.path" value="/home/project/Microservices/BankApplication/client/target/surefire/surefirebooter1194863057819945932.jar"/>
+    <property name="surefire.real.class.path" value="/home/project/Microservices/BankApplication/client/target/surefire/surefirebooter15399694214990568939.jar"/>
     
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     
@@ -243,11 +243,11 @@
     
   </properties>
   
-  <testcase name="createClientTest" classname="com.devsu.hackerearth.backend.client.sampleTest" time="0.04"/>
+  <testcase name="createClientTest" classname="com.devsu.hackerearth.backend.client.sampleTest" time="0.036"/>
   
-  <testcase name="createClientIntegrationTest" classname="com.devsu.hackerearth.backend.client.sampleTest" time="0.164"/>
+  <testcase name="createClientIntegrationTest" classname="com.devsu.hackerearth.backend.client.sampleTest" time="0.169"/>
   
-  <testcase name="createClientEntityTest" classname="com.devsu.hackerearth.backend.client.sampleTest" time="0.004"/>
+  <testcase name="createClientEntityTest" classname="com.devsu.hackerearth.backend.client.sampleTest" time="0.003"/>
   
 </testsuite>
 </testsuites>

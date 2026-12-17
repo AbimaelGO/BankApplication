@@ -57,7 +57,8 @@ public class ClientServiceImpl implements ClientService {
 		return convertToDto(savedClient);
 	}
 
-	@Override
+	/*
+		@Override
 	public ClientDto update(ClientDto clientDto) {
 		// Update client
 		//return null;
@@ -75,6 +76,33 @@ public class ClientServiceImpl implements ClientService {
 
 		Client updatedClient = clientRepository.save(client);
 
+return convertToDto(updatedClient);
+	}
+
+	*/
+	@Override
+	public ClientDto update(ClientDto clientDto) {
+		// Update client
+		//return null;
+		//METODO para actualizar clientes
+		if (clientDto.getId() == null){
+			throw new RuntimeException("Cliente no encontrado");
+		}
+
+
+		Client client = clientRepository.findById(clientDto.getId()).orElseThrow(() -> new RuntimeException("Cliente no encontrado"));
+		client.setDni(clientDto.getDni());
+		client.setName(clientDto.getName());
+		client.setPassword(clientDto.getPassword());
+		client.setGender(clientDto.getGender());
+		client.setAge(clientDto.getAge());
+		client.setAddress(clientDto.getAddress());
+		client.setPhone(clientDto.getPhone());
+		client.setActive(clientDto.isActive());
+
+		Client updatedClient = clientRepository.save(client);
+System.out.println("ID Recibido para actualizar: " + clientDto.getId());
+System.out.println("Clientes registrados: " + clientRepository.count());
 return convertToDto(updatedClient);
 	}
 

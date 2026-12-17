@@ -40,11 +40,29 @@ public class TransactionController {
 		return ResponseEntity.ok(transactionService.getAll());
 	}
 
+	/*
 	@GetMapping("/{id}")
 	public ResponseEntity<TransactionDto> get(@PathVariable Long id) {
 		// api/transactions/{id}
 		// Get transactions by id
 		return ResponseEntity.ok(transactionService.getById(id));
+	}
+		*/
+		@GetMapping("/{id}")
+	public ResponseEntity<TransactionDto> get(@PathVariable Long id) {
+		// api/transactions/{id}
+		// Get transactions by id
+try{
+	TransactionDto transaction = transactionService.getById(id);
+	if(transaction == null){
+		return ResponseEntity.notFound().build();
+	}
+		return ResponseEntity.ok(transactionService.getById(id));
+
+}catch (RuntimeException e){
+			return ResponseEntity.notFound().build();
+}
+
 	}
 
 	@PostMapping

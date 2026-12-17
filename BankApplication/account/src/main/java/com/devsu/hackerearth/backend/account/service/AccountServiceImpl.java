@@ -81,6 +81,7 @@ Account updateAccount = accountRepository.save(account);
 return convertToDto(updateAccount);
     }
 
+    /*
     @Override
     public void deleteById(Long id) {
         // Delete account
@@ -89,6 +90,15 @@ return convertToDto(updateAccount);
         }
         accountRepository.deleteById(id);
     }
+        */
+  @Override
+    public void deleteById(Long id) {
+        // Delete account
+      Account account = accountRepository.findById(id).orElseThrow(() -> new RuntimeException("Account no encontrado"));
+      accountRepository.delete(account);
+
+    }
+
 
     private AccountDto convertToDto(Account account){
         return new AccountDto(account.getId(), account.getNumber(), account.getType(), account.getInitialAmount(),account.isActive(),account.getClientId());

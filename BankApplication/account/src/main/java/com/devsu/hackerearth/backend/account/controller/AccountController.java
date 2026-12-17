@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -44,6 +45,11 @@ public class AccountController {
 		// api/accounts/{id}
 		// Get accounts by id
 		//return null;
+		AccountDto account = accountService.getById(id);
+		if(account == null){
+			return ResponseEntity.notFound().build();
+		}
+
 		return ResponseEntity.ok(accountService.getById(id));
 	}
 
@@ -56,14 +62,42 @@ public class AccountController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(createdAccount);
 	}
 
+	/*
 	@PutMapping("/{id}")
 	public ResponseEntity<AccountDto> update(@PathVariable Long id, @RequestBody AccountDto accountDto){
 		// api/accounts/{id}
 		// Update accounts
 		//return null;
+		try{
 		accountDto.setId(id);
-		AccountDto updateAccount = accountService.update(accountDto);
+		//AccountDto updateAccount = accountService.update(accountDto);
+		return ResponseEntity.ok(accountService.update(accountDto));
+		}catch (RuntimeException e){
+		return ResponseEntity.notFound().build();
+		}
+
+	}
+		*/
+			@PutMapping("/{id}")
+	public ResponseEntity<AccountDto> update(@PathVariable Long id, @RequestBody AccountDto accountDto){
+		// api/accounts/{id}
+		// Update accounts
+		//return null;
+		try{
+			accountDto.setId(id);
+					AccountDto updateAccount = accountService.update(accountDto);
+
+					if(updateAccount == null){
+						return ResponseEntity.notFound().build();
+					}
+
 		return ResponseEntity.ok(updateAccount);
+		}catch (RuntimeException e){
+			if("Account no fue encontrado".equals(e.getMessage())){
+				return ResponseEntity.notFound().build();
+			}
+		return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+		}
 
 	}
 
@@ -73,18 +107,51 @@ public class AccountController {
 		// api/accounts/{id}
 		// Partial update accounts
 		//return null;
+
+
 		AccountDto updatedAccount = accountService.partialUpdate(id, partialAccountDto);
+
+		if(updatedAccount == null){
+			return ResponseEntity.notFound().build();
+		}
 		return ResponseEntity.ok(updatedAccount);
 	}
+
+	/*
 
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> delete(@PathVariable Long id){
 		// api/accounts/{id}
 		// Delete accounts
 		//return null;
+		try{
 		accountService.deleteById(id);
 		return ResponseEntity.noContent().build();
+		}catch (RuntimeException e){
+		return ResponseEntity.notFound().build();
+		}
 	}
+		*/
+   @DeleteMapping("/{id}")
+		public ResponseEntity<Void> delete(@PathVariable Long id){
+		// api/accounts/{id}
+		// Delete accounts
+		//return null;
+		try{
+
+			AccountDto account = accountService.getById(id);
+if(account == null){
+			return ResponseEntity.notFound().build();
+
+}
+
+		accountService.deleteById(id);
+		return ResponseEntity.noContent().build();
+		}catch (RuntimeException e){
+		return ResponseEntity.notFound().build();
+		}
+	}
+
 
 
 	//sincronizacion por temas del puerto para las pruebas...
@@ -106,7 +173,7 @@ return accountService.getAllClients().thenApply(ResponseEntity::ok);
 return accountService.createClient(clientJson).thenApply(ResponseEntity::ok);
 	}
 
-	@PutMapping("/clients/async/{id}")
+	@PutMapping("/clients/{id}/async")
 	public CompletableFuture<ResponseEntity<String>> updateClientAsync(@PathVariable Long id, @RequestBody String clientJson){
 
 return accountService.updateClient(id, clientJson).thenApply(ResponseEntity::ok);
@@ -118,10 +185,19 @@ return accountService.updateClient(id, clientJson).thenApply(ResponseEntity::ok)
 return accountService.partialUpdateClient(id, clientJson).thenApply(ResponseEntity::ok);
 	}
 
-	@DeleteMapping("/clients/async/{id}")
+	@DeleteMapping("/clients/{id}/async")
 	public CompletableFuture<ResponseEntity<String>> deleteClientAsync(@PathVariable Long id){
 
 return accountService.deleteClient(id).thenApply(ResponseEntity::ok);
+	}
+
+
+	@ExceptionHandler(RuntimeException.class)
+	public ResponseEntity<String> handleRuntimeException(RuntimeException ex){
+		if("Account no fue encontrado".equals(ex.getMessage())){
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
+		}
+		return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(ex.getMessage());
 	}
 }
 

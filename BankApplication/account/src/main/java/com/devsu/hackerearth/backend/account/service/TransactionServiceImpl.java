@@ -108,7 +108,7 @@ public class TransactionServiceImpl implements TransactionService {
                 continue;
             }
             Account account = accountRepository.findById(transaction.getAccountId()).orElse(null);
-            if (account == null || account.getClientId() == null || !account.getClientId().equals(clientId)) {
+            if (account == null) {
                 continue;
             }
             BankStatementDto dto = new BankStatementDto();
